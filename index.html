@@ -22,7 +22,7 @@
     <p class="rotulo">Estoques D+ · Piloto</p>
     <h1>Pedidos do WhatsApp direto na planilha</h1>
     <p class="destaque">Como as compras feitas nos grupos viram linhas organizadas, sem ninguém digitar.</p>
-    <p class="nota">Conversa com a direção · 26/11/2026</p>
+    <p class="nota">Conversa com a direção · 30/11/2026</p>
     <p class="dica">Use as setas ← → ou role a página</p>
   </div>
 </section>
@@ -36,7 +36,7 @@
       <article class="cartao"><p class="numero">4.789</p><h3>só em outubro</h3><p>1.773 em Canoinhas e 3.016 em Samas</p></article>
       <article class="cartao preto"><p class="numero">~60%</p><h3>sem nome da cliente</h3><p>55% em Canoinhas e 62% em Samas: só o telefone identifica</p></article>
     </div>
-    <p class="destaque">O tempo da equipe vai para copiar mensagens, e cada cópia é uma chance de errar produto, quantidade ou telefone.</p>
+    <p class="destaque">Se cada pedido leva uns 30 segundos para digitar, só outubro foram <strong>cerca de 40 horas</strong> copiando mensagens. E cada cópia é uma chance de errar produto, quantidade ou telefone.</p>
   </div>
 </section>
 
@@ -52,6 +52,47 @@
       <li><span class="n">5</span><h3>Planilha</h3><p>Uma linha na aba do polo, em segundos</p></li>
     </ol>
     <p class="destaque">Quando o Diego responde “❌ esgotou” marcando um pedido, só aquele pedido vira ESGOTADO.</p>
+  </div>
+</section>
+
+<section class="tela escura" id="exemplo" data-titulo="Na prática">
+  <div class="caixa">
+    <p class="rotulo">Na prática</p>
+    <h2>A mensagem no grupo vira uma linha na planilha</h2>
+    <div class="exemplo">
+      <div class="zap" aria-label="Exemplo de conversa no grupo">
+        <p class="zap-grupo">Promoções Canoinhas</p>
+        <div class="balao">
+          <p class="autor">Diego</p>
+          <div class="foto" aria-hidden="true">foto do produto</div>
+          <p>🚨 SOBROU 12<br><strong>PRODUTO TESTE</strong><br>De 6,90 Por <strong>APENAS 2,99</strong> cada</p>
+          <p class="hora">12:00</p>
+        </div>
+        <div class="balao">
+          <p class="autor cliente">Maria</p>
+          <div class="citado"><span>Diego</span>PRODUTO TESTE · APENAS 2,99</div>
+          <p>Quero 2</p>
+          <p class="hora">12:03</p>
+        </div>
+      </div>
+      <p class="seta" aria-hidden="true">→</p>
+      <div class="folha">
+        <p class="folha-aba">PEDIDOS CANOINHAS</p>
+        <div class="folha-linha">
+          <dl>
+            <div><dt>Data</dt><dd>25/11 12:03</dd></div>
+            <div><dt>Telefone</dt><dd>(47) 99999-0000</dd></div>
+            <div><dt>Nome</dt><dd>Maria</dd></div>
+            <div><dt>Produto</dt><dd>PRODUTO TESTE</dd></div>
+            <div><dt>Quantidade</dt><dd>2</dd></div>
+            <div><dt>Valor</dt><dd>R$ 2,99</dd></div>
+            <div><dt>Total</dt><dd><strong>R$ 5,98</strong></dd></div>
+            <div><dt>Situação</dt><dd><span class="chip ok">OK</span></dd></div>
+          </dl>
+        </div>
+        <p class="nota">Gravado em segundos, sem ninguém digitar. Nome e telefone são de exemplo.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -104,12 +145,12 @@
 
 <section class="tela" id="agora" data-titulo="Onde estamos">
   <div class="caixa">
-    <p class="rotulo">Onde estamos · 26/11</p>
-    <h2>Ligado nos grupos de Canoinhas e Samas</h2>
+    <p class="rotulo">Onde estamos</p>
+    <h2>Pronto, testado e já ligado nos grupos</h2>
     <div class="grade g3">
-      <article class="cartao"><p class="etiqueta">Pronto</p><h3>Conectado</h3><p>Um número está nos grupos, ligado ao sistema e enviando para a planilha.</p></article>
-      <article class="cartao preto"><p class="etiqueta escura">Aguardando</p><h3>Primeiras mensagens</h3><p>Os pedidos reais começam a aparecer com os próximos posts.</p></article>
-      <article class="cartao preto"><p class="etiqueta escura">Próximo passo</p><h3>Mês de teste</h3><p>Para o sistema seguir ligado, a Z-API precisa ser contratada até 27/11.</p></article>
+      <article class="cartao"><p class="etiqueta">Pronto</p><h3>Sistema completo</h3><p>Lê posts, pedidos, edições e esgotados. Testado com mensagens reais em 25/11.</p></article>
+      <article class="cartao"><p class="etiqueta">Pronto</p><h3>Ligado nos grupos</h3><p>Ficou conectado aos grupos de Canoinhas e Samas e recebeu mensagens sem nenhum erro.</p></article>
+      <article class="cartao preto"><p class="etiqueta escura">Próximo passo</p><h3>Ligar de novo</h3><p>O período de avaliação da Z-API terminou. Com ela contratada, o sistema volta no mesmo dia.</p></article>
     </div>
   </div>
 </section>
@@ -122,7 +163,7 @@
       <article class="cartao"><p class="etiqueta">Mês de teste</p><p class="numero">R$ 99,99</p><h3>só a Z-API</h3><p>Um mês usando nos grupos de verdade. Nesse mês a loja paga só a Z-API; o desenvolvimento não é cobrado.</p></article>
       <article class="cartao preto"><p class="etiqueta escura">Depois de aprovado</p><p class="numero">R$ 300</p><h3>por mês</h3><p>Z-API e suporte juntos: ajustes, novos grupos e polos, correções e acompanhamento da planilha.</p></article>
     </div>
-    <p class="nota">Se o mês de teste não mostrar resultado, a loja para e continua como hoje, sem nada a pagar depois.</p>
+    <p class="nota">Para comparar: hoje são cerca de 40 horas de digitação por mês. Se o mês de teste não mostrar resultado, a loja para e continua como hoje, sem nada a pagar depois.</p>
   </div>
 </section>
 
@@ -131,7 +172,7 @@
     <p class="rotulo">O que precisamos da direção</p>
     <h2>Seis decisões para seguir</h2>
     <ol class="lista duas">
-      <li><h3>Aprovar o mês de teste</h3><p>R$ 99,99, só o valor da Z-API, com um número para todos os grupos. Precisa ser contratada até 27/11.</p></li>
+      <li><h3>Aprovar o mês de teste</h3><p>R$ 99,99, só o valor da Z-API, com um número para todos os grupos. O sistema volta a funcionar no mesmo dia.</p></li>
       <li><h3>Um chip só para isso</h3><p>Um número da loja dedicado ao sistema, em vez de um número pessoal.</p></li>
       <li><h3>Aval sobre os dados</h3><p>Telefones e mensagens das clientes passam pela Z-API (LGPD).</p></li>
       <li><h3>Combinar com o Diego</h3><p>Quando um produto acabar, ele responde em cima do pedido da cliente com “❌ esgotou”. E não muda o nome dos grupos, porque é pelo nome que o sistema os reconhece.</p></li>
