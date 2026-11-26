@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedidos automáticos · Estoques D+</title>
+<meta name="description" content="Piloto: pedidos dos grupos de WhatsApp gravados sozinhos na planilha.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="progresso" aria-hidden="true"><span id="barra"></span></div>
+<nav class="pontos" aria-label="Seções" id="pontos"></nav>
+
+<main id="conteudo">
+
+<section class="tela escura" id="inicio" data-titulo="Início">
+  <div class="caixa">
+    <p class="rotulo">Estoques D+ · Piloto</p>
+    <h1>Pedidos do WhatsApp direto na planilha</h1>
+    <p class="destaque">Como as compras feitas nos grupos viram linhas organizadas, sem ninguém digitar.</p>
+    <p class="nota">Conversa com a direção · 26/11/2026</p>
+    <p class="dica">Use as setas ← → ou role a página</p>
+  </div>
+</section>
+
+<section class="tela" id="hoje" data-titulo="Como é hoje">
+  <div class="caixa">
+    <p class="rotulo">Como é hoje</p>
+    <h2>Cada pedido do grupo é digitado à mão</h2>
+    <div class="grade g3">
+      <article class="cartao"><p class="numero">14.615</p><h3>pedidos</h3><p>Canoinhas e Samas, lançados à mão até 18/11</p></article>
+      <article class="cartao"><p class="numero">4.789</p><h3>só em outubro</h3><p>1.773 em Canoinhas e 3.016 em Samas</p></article>
+      <article class="cartao preto"><p class="numero">~60%</p><h3>sem nome da cliente</h3><p>55% em Canoinhas e 62% em Samas: só o telefone identifica</p></article>
+    </div>
+    <p class="destaque">O tempo da equipe vai para copiar mensagens, e cada cópia é uma chance de errar produto, quantidade ou telefone.</p>
+  </div>
+</section>
+
+<section class="tela" id="como" data-titulo="Como funciona">
+  <div class="caixa">
+    <p class="rotulo">Como funciona</p>
+    <h2>O jeito de comprar continua o mesmo</h2>
+    <ol class="fluxo">
+      <li><span class="n">1</span><h3>Diego posta</h3><p>Foto com nome e preço, como hoje</p></li>
+      <li><span class="n">2</span><h3>Cliente responde</h3><p>Marca o post e escreve “Quero 2”</p></li>
+      <li><span class="n">3</span><h3>Z-API lê</h3><p>Um número conectado ao grupo repassa a mensagem</p></li>
+      <li><span class="n">4</span><h3>Script decide</h3><p>Produto, preço, quantidade e telefone</p></li>
+      <li><span class="n">5</span><h3>Planilha</h3><p>Uma linha na aba do polo, em segundos</p></li>
+    </ol>
+    <p class="destaque">Quando o Diego responde “❌ esgotou” marcando um pedido, só aquele pedido vira ESGOTADO.</p>
+  </div>
+</section>
+
+<section class="tela" id="testes" data-titulo="Já testado">
+  <div class="caixa">
+    <p class="rotulo">Já testado · 25/11</p>
+    <h2>Testado num grupo de teste, com mensagens reais</h2>
+    <div class="tabela">
+      <table>
+        <thead><tr><th>Situação testada</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>Foto com legenda “SOBROU 12 · PRODUTO TESTE · APENAS 2,99”</td><td>Produto e preço lidos sozinhos</td></tr>
+          <tr><td>Cliente marca o post: “Quero 2”</td><td>Pedido OK, 2 unidades, total R$ 5,98</td></tr>
+          <tr><td>Cliente escreve sem marcar: “Quero 1”</td><td>Vai para CONFERIR, com o produto sugerido</td></tr>
+          <tr><td>Cliente edita para “Quero 4”</td><td>Continua uma linha só, com o texto novo</td></tr>
+          <tr><td>Diego marca o pedido: “❌ esgotou”</td><td>Só aquele pedido vira ESGOTADO</td></tr>
+          <tr><td>A mesma mensagem chega duas vezes</td><td>Uma linha só, sem duplicar</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">Além disso, 66 testes automáticos rodam a cada mudança no código.</p>
+  </div>
+</section>
+
+<section class="tela" id="planilha" data-titulo="A planilha">
+  <div class="caixa">
+    <p class="rotulo">A planilha</p>
+    <h2>Uma aba por polo e um resumo que se atualiza sozinho</h2>
+    <div class="grade g2">
+      <article class="cartao"><h3>RESUMO</h3><p>Pedidos recebidos, OK, para conferir, esgotados e cancelados, por polo e no total. Valor dos pedidos OK e ranking de produtos.</p></article>
+      <article class="cartao"><h3>Pedidos por polo</h3><p>Mesmas colunas da planilha atual (data, mês, telefone, nome, polo, produto, quantidade, valor, total), mais situação e motivo.</p></article>
+      <article class="cartao"><h3>Cores por situação</h3><p><span class="chip ok">OK</span> <span class="chip conf">CONFERIR</span> <span class="chip esg">ESGOTADO</span> <span class="chip canc">CANCELADO</span><br>A equipe troca a situação numa lista.</p></article>
+      <article class="cartao"><h3>POSTS</h3><p>Cada foto do Diego, com produto e preço lidos da legenda. A equipe pode corrigir.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="tela escura" id="seguranca" data-titulo="Segurança">
+  <div class="caixa">
+    <p class="rotulo">Regras de segurança</p>
+    <h2>Na dúvida, o sistema pergunta em vez de adivinhar</h2>
+    <ol class="lista">
+      <li><h3>Dúvida nunca vira OK</h3><p>“Quero azul”, “quero duas”, mensagem solta ou editada vão para CONFERIR, com o motivo escrito.</p></li>
+      <li><h3>A planilha oficial não é tocada</h3><p>O piloto grava numa planilha separada. A digitação manual continua até compararmos os resultados.</p></li>
+      <li><h3>Só os grupos cadastrados</h3><p>Conversas particulares e outros grupos do número conectado são descartados.</p></li>
+      <li><h3>Só o Diego cria post e marca esgotado</h3><p>Mensagens de outras pessoas nunca viram produto nem mudam pedidos.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="tela" id="agora" data-titulo="Onde estamos">
+  <div class="caixa">
+    <p class="rotulo">Onde estamos · 26/11</p>
+    <h2>Ligado nos grupos de Canoinhas e Samas</h2>
+    <div class="grade g3">
+      <article class="cartao"><p class="etiqueta">Pronto</p><h3>Conectado</h3><p>Um número está nos grupos, ligado ao sistema e enviando para a planilha.</p></article>
+      <article class="cartao preto"><p class="etiqueta escura">Aguardando</p><h3>Primeiras mensagens</h3><p>Os pedidos reais começam a aparecer com os próximos posts.</p></article>
+      <article class="cartao preto"><p class="etiqueta escura">Prazo</p><h3>Teste grátis até 27/11</h3><p>Para seguir no piloto até 30/11, a Z-API precisa ser contratada.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="tela escura" id="decisoes" data-titulo="Decisões">
+  <div class="caixa">
+    <p class="rotulo">O que precisamos da direção</p>
+    <h2>Seis decisões para seguir</h2>
+    <ol class="lista duas">
+      <li><h3>Contratar a Z-API</h3><p>R$ 99,99 por mês, um número para todos os grupos. O teste grátis acaba em 27/11.</p></li>
+      <li><h3>Um chip só para isso</h3><p>Um número da loja dedicado ao sistema, em vez de um número pessoal.</p></li>
+      <li><h3>Aval sobre os dados</h3><p>Telefones e mensagens das clientes passam pela Z-API (LGPD).</p></li>
+      <li><h3>Combinar com o Diego</h3><p>Avisar “esgotou” marcando o pedido e não renomear os grupos.</p></li>
+      <li><h3>Quais grupos e polos</h3><p>Outros grupos de Samas, Bom Jesus e São José: entram agora ou depois?</p></li>
+      <li><h3>Quem confere</h3><p>Uma pessoa olha a aba CONFERIR algumas vezes por dia.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="tela" id="riscos" data-titulo="Riscos">
+  <div class="caixa">
+    <p class="rotulo">Riscos e cuidados</p>
+    <h2>O que pode dar errado e como evitamos</h2>
+    <div class="tabela">
+      <table>
+        <thead><tr><th>Risco</th><th>Cuidado</th></tr></thead>
+        <tbody>
+          <tr><td>O WhatsApp bloquear o número conectado</td><td>Usar um chip só para isso, nunca o número principal da loja</td></tr>
+          <tr><td>A Z-API é um serviço não oficial</td><td>A planilha manual continua até o piloto provar que funciona</td></tr>
+          <tr><td>O telefone da cliente vir escondido</td><td>O pedido vai para CONFERIR, com o código do WhatsApp</td></tr>
+          <tr><td>A cliente pedir sem marcar o post</td><td>Vai para CONFERIR, com o último produto sugerido</td></tr>
+          <tr><td>O grupo trocar de nome</td><td>Atualizar o cadastro, ou cadastrar o grupo pelo código fixo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">No pior caso, o sistema para de gravar e a equipe continua como hoje.</p>
+  </div>
+</section>
+
+<section class="tela" id="proximos" data-titulo="Próximos passos">
+  <div class="caixa">
+    <p class="rotulo">Próximos passos</p>
+    <h2>Do piloto ao dia a dia</h2>
+    <div class="grade g3 linha-tempo">
+      <article class="cartao"><p class="etiqueta">Até 30/11</p><h3>Piloto</h3><p>Rodar em Canoinhas e Samas e comparar com a digitação manual: quantos pedidos, quantos certos, quantos para conferir.</p></article>
+      <article class="cartao"><p class="etiqueta">Dezembro</p><h3>Planilha oficial</h3><p>Com o aval da direção, copiar os pedidos OK para a planilha mestre, sem mexer nas fórmulas.</p></article>
+      <article class="cartao preto"><p class="etiqueta escura">Depois</p><h3>Fase 2</h3><p>Cidades e entrega, pagamento e, se fizer sentido, um site de pedidos.</p></article>
+    </div>
+    <p class="destaque">O resultado do piloto em uma página, com números, para decidir o próximo passo.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">Estoques D+ · Pedidos automáticos · piloto 2026</footer>
+
+<script src="apresentacao.js"></script>
+</body>
+</html>
